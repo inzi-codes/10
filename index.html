@@ -1,0 +1,1537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SYSTEM RUKHIII — ROOT ACCESS GRANTED ❤️</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Noto+Nastaliq+Urdu:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --space: #05050F;
+    --deep: #0A0A1A;
+    --matrix: #4AFE8B;
+    --matrix-dim: rgba(74,254,139,0.15);
+    --rose: #F7CAC9;
+    --rose-gold: #E8A598;
+    --amber: #FFB347;
+    --heartred: #FF4D6D;
+    --cream: #FFF5E6;
+    --purple-glow: rgba(120,50,200,0.3);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--space);
+    color: var(--cream);
+    font-family: 'Fira Code', monospace;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* CUSTOM CURSOR */
+  #cursor {
+    position: fixed;
+    width: 20px; height: 20px;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%,-50%);
+    transition: transform 0.1s;
+  }
+  #cursor::before {
+    content: '❤';
+    font-size: 18px;
+    color: var(--heartred);
+    filter: drop-shadow(0 0 6px var(--heartred));
+    animation: heartPulse 1.2s ease-in-out infinite;
+  }
+  .cursor-trail {
+    position: fixed;
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--rose-gold);
+    pointer-events: none;
+    z-index: 9998;
+    opacity: 0.7;
+    animation: trailFade 0.6s forwards;
+  }
+  @keyframes trailFade { to { opacity: 0; transform: scale(0); } }
+  @keyframes heartPulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.3)} }
+
+  /* PAGE SYSTEM */
+  .page {
+    min-height: 100vh;
+    position: relative;
+    display: none;
+    overflow: hidden;
+  }
+  .page.active { display: flex; flex-direction: column; }
+
+  /* NAV DOTS */
+  #navdots {
+    position: fixed;
+    right: 24px; top: 50%;
+    transform: translateY(-50%);
+    z-index: 100;
+    display: flex; flex-direction: column; gap: 12px;
+  }
+  .dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: rgba(247,202,201,0.3);
+    border: 1px solid var(--rose);
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+  .dot.active { background: var(--heartred); box-shadow: 0 0 12px var(--heartred); }
+  .dot:hover { background: var(--rose-gold); transform: scale(1.3); }
+
+  /* SCANLINES */
+  .scanlines {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0,0,0,0.03) 2px,
+      rgba(0,0,0,0.03) 4px
+    );
+    pointer-events: none;
+    z-index: 50;
+    animation: scanMove 8s linear infinite;
+  }
+  @keyframes scanMove { from{background-position:0 0} to{background-position:0 100px} }
+
+  /* STARS BG */
+  #stars {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+  .star {
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+    animation: twinkle var(--d) ease-in-out infinite;
+  }
+  @keyframes twinkle {
+    0%,100%{opacity:0.2;transform:scale(1)}
+    50%{opacity:1;transform:scale(1.4)}
+  }
+
+  /* MATRIX RAIN */
+  #matrix-canvas {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    opacity: 0.07;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  /* ═══════════════════════════════════════ */
+  /* PAGE 1: THE BREACH */
+  /* ═══════════════════════════════════════ */
+  #page1 {
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+  }
+
+  .terminal-container {
+    position: relative;
+    z-index: 10;
+    width: min(720px, 95vw);
+  }
+
+  .terminal-window {
+    background: rgba(5,5,15,0.95);
+    border: 1px solid rgba(74,254,139,0.3);
+    border-radius: 8px;
+    box-shadow: 0 0 40px rgba(74,254,139,0.15), 0 0 80px rgba(255,77,109,0.1);
+    overflow: hidden;
+  }
+
+  .terminal-titlebar {
+    background: rgba(74,254,139,0.08);
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border-bottom: 1px solid rgba(74,254,139,0.15);
+  }
+  .tb-dot { width: 12px; height: 12px; border-radius: 50%; }
+  .tb-dot.red { background: #FF5F57; }
+  .tb-dot.yellow { background: #FEBC2E; }
+  .tb-dot.green { background: #28C840; }
+  .tb-title {
+    margin-left: auto; margin-right: auto;
+    font-size: 11px;
+    color: rgba(74,254,139,0.6);
+    letter-spacing: 2px;
+  }
+
+  .terminal-body {
+    padding: 24px;
+    min-height: 320px;
+    font-size: clamp(11px, 1.8vw, 14px);
+    line-height: 1.8;
+    color: var(--matrix);
+  }
+
+  .t-line {
+    opacity: 0;
+    animation: typeIn 0.05s forwards;
+    white-space: pre;
+  }
+  .t-line.warning { color: var(--amber); }
+  .t-line.error { color: var(--heartred); }
+  .t-line.success { color: var(--rose); }
+  .t-line.queen { color: #FFD700; font-weight: 600; }
+
+  @keyframes typeIn { to { opacity: 1; } }
+
+  .blink-cursor {
+    display: inline-block;
+    width: 8px; height: 14px;
+    background: var(--matrix);
+    animation: blink 1s step-end infinite;
+    vertical-align: middle;
+    margin-left: 2px;
+  }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+
+  /* GLITCH EFFECT */
+  .glitch-overlay {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    z-index: 200;
+    pointer-events: none;
+    opacity: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 40px;
+    letter-spacing: 8px;
+  }
+
+  /* BEATING HEART */
+  .heart-reveal {
+    text-align: center;
+    padding: 30px;
+    opacity: 0;
+    transform: scale(0.5);
+    transition: all 1.5s cubic-bezier(0.175,0.885,0.32,1.275);
+  }
+  .heart-reveal.visible {
+    opacity: 1;
+    transform: scale(1);
+  }
+  .big-heart {
+    font-size: 80px;
+    display: inline-block;
+    animation: bigHeartbeat 1.2s ease-in-out infinite;
+    filter: drop-shadow(0 0 20px var(--heartred));
+  }
+  @keyframes bigHeartbeat {
+    0%,100%{transform:scale(1)} 14%{transform:scale(1.15)} 28%{transform:scale(1)} 42%{transform:scale(1.1)} 70%{transform:scale(1)}
+  }
+
+  .p1-title {
+    font-family: 'Fira Code', monospace;
+    font-size: clamp(16px, 3vw, 28px);
+    color: var(--rose-gold);
+    letter-spacing: 3px;
+    margin-top: 16px;
+    text-shadow: 0 0 20px var(--rose-gold);
+  }
+  .p1-urdu {
+    font-family: 'Noto Nastaliq Urdu', serif;
+    direction: rtl;
+    color: var(--rose);
+    font-size: clamp(14px, 2.5vw, 20px);
+    margin-top: 12px;
+    line-height: 2;
+  }
+
+  .enter-btn {
+    margin-top: 28px;
+    padding: 14px 36px;
+    background: transparent;
+    border: 1px solid var(--rose-gold);
+    color: var(--rose-gold);
+    font-family: 'Fira Code', monospace;
+    font-size: 13px;
+    letter-spacing: 3px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s;
+  }
+  .enter-btn::before {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 100%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(247,202,201,0.15), transparent);
+    transition: left 0.5s;
+  }
+  .enter-btn:hover::before { left: 100%; }
+  .enter-btn:hover {
+    border-color: var(--heartred);
+    color: var(--heartred);
+    box-shadow: 0 0 20px rgba(255,77,109,0.3);
+  }
+
+  /* ═══════════════════════════════════════ */
+  /* PAGE 2: MEMORY DATABASE */
+  /* ═══════════════════════════════════════ */
+  #page2 {
+    padding: 60px 20px;
+    align-items: center;
+  }
+
+  .page-header {
+    text-align: center;
+    margin-bottom: 50px;
+    z-index: 10;
+    position: relative;
+  }
+  .page-header .sys-label {
+    font-size: 11px;
+    color: rgba(74,254,139,0.5);
+    letter-spacing: 4px;
+    margin-bottom: 8px;
+  }
+  .page-header h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(28px, 5vw, 52px);
+    color: var(--rose-gold);
+    font-style: italic;
+    text-shadow: 0 0 30px rgba(232,165,152,0.4);
+  }
+  .page-header .urdu-sub {
+    font-family: 'Noto Nastaliq Urdu', serif;
+    direction: rtl;
+    color: rgba(247,202,201,0.7);
+    font-size: clamp(14px, 2vw, 18px);
+    margin-top: 8px;
+    line-height: 2;
+  }
+
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 24px;
+    width: min(1100px, 95vw);
+    z-index: 10;
+    position: relative;
+  }
+
+  .memory-card {
+    background: rgba(10,10,26,0.9);
+    border: 1px solid rgba(74,254,139,0.2);
+    border-radius: 4px;
+    overflow: hidden;
+    position: relative;
+    transition: all 0.4s;
+    cursor: pointer;
+  }
+  .memory-card:hover {
+    border-color: var(--rose-gold);
+    box-shadow: 0 0 30px rgba(232,165,152,0.2);
+    transform: translateY(-4px);
+  }
+
+  .memory-img-container {
+    width: 100%;
+    aspect-ratio: 4/3;
+    background: linear-gradient(135deg, #1a0a1a 0%, #0a0a2a 50%, #1a0a0a 100%);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .memory-placeholder {
+    font-size: 60px;
+    opacity: 0.6;
+    animation: float 3s ease-in-out infinite;
+  }
+  @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+
+  .scan-overlay {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: linear-gradient(180deg, transparent 0%, rgba(74,254,139,0.05) 50%, transparent 100%);
+    opacity: 0;
+    animation: scanLine 2s linear infinite;
+    transition: opacity 0.3s;
+  }
+  .memory-card:hover .scan-overlay { opacity: 1; }
+  @keyframes scanLine {
+    0%{background-position:0 -100%}
+    100%{background-position:0 200%}
+  }
+
+  .memory-meta {
+    padding: 14px;
+    font-size: 10px;
+    color: rgba(74,254,139,0.6);
+    line-height: 1.8;
+    border-top: 1px solid rgba(74,254,139,0.1);
+  }
+  .meta-line { display: flex; justify-content: space-between; }
+  .meta-key { color: rgba(74,254,139,0.4); }
+  .meta-val { color: var(--matrix); }
+  .meta-val.critical { color: var(--heartred); }
+  .meta-val.rose { color: var(--rose); }
+
+  .memory-couplet {
+    padding: 16px;
+    font-family: 'Noto Nastaliq Urdu', serif;
+    direction: rtl;
+    color: var(--rose);
+    font-size: 13px;
+    line-height: 2.2;
+    border-top: 1px solid rgba(247,202,201,0.1);
+    display: none;
+  }
+  .memory-card:hover .memory-couplet { display: block; }
+  .memory-card:hover .memory-meta { display: none; }
+
+  /* ═══════════════════════════════════════ */
+  /* PAGE 3: GARDEN OF POETRY */
+  /* ═══════════════════════════════════════ */
+  #page3 {
+    padding: 60px 20px;
+    align-items: center;
+  }
+
+  .poetry-container {
+    width: min(1100px, 95vw);
+    z-index: 10;
+    position: relative;
+  }
+
+  /* Code Letter */
+  .code-letter {
+    background: rgba(5,5,15,0.95);
+    border: 1px solid rgba(74,254,139,0.2);
+    border-radius: 6px;
+    margin-bottom: 40px;
+    overflow: hidden;
+  }
+  .code-letter-header {
+    background: rgba(74,254,139,0.05);
+    padding: 8px 16px;
+    font-size: 11px;
+    color: rgba(74,254,139,0.4);
+    border-bottom: 1px solid rgba(74,254,139,0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .code-letter-body {
+    padding: 24px;
+    font-size: clamp(11px, 1.6vw, 13px);
+    line-height: 1.9;
+    white-space: pre-wrap;
+    overflow-x: auto;
+  }
+  .code-comment { color: rgba(74,254,139,0.4); }
+  .code-keyword { color: #FF79C6; }
+  .code-string { color: var(--amber); }
+  .code-function { color: #8BE9FD; }
+  .code-urdu {
+    font-family: 'Noto Nastaliq Urdu', serif;
+    direction: rtl;
+    color: var(--rose);
+    font-size: clamp(13px, 2vw, 16px);
+    line-height: 2.4;
+    display: block;
+    text-align: right;
+    margin: 8px 0;
+    white-space: normal;
+  }
+  .code-number { color: #BD93F9; }
+
+  /* Couplet Cards */
+  .couplets-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(22px, 4vw, 40px);
+    color: var(--rose-gold);
+    font-style: italic;
+    text-align: center;
+    margin: 50px 0 30px;
+    text-shadow: 0 0 30px rgba(232,165,152,0.3);
+  }
+
+  .couplets-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+  }
+
+  .couplet-card {
+    background: rgba(10,10,26,0.85);
+    border: 1px solid rgba(247,202,201,0.15);
+    border-radius: 6px;
+    padding: 24px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s;
+  }
+  .couplet-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px; height: 100%;
+    background: linear-gradient(180deg, var(--heartred), var(--rose-gold));
+  }
+  .couplet-card:hover {
+    border-color: rgba(247,202,201,0.4);
+    box-shadow: 0 0 20px rgba(247,202,201,0.1);
+    transform: translateX(4px);
+  }
+  .couplet-num {
+    font-size: 10px;
+    color: rgba(74,254,139,0.4);
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+  }
+  .couplet-urdu {
+    font-family: 'Noto Nastaliq Urdu', serif;
+    direction: rtl;
+    color: var(--rose);
+    font-size: clamp(14px, 2vw, 16px);
+    line-height: 2.2;
+    margin-bottom: 14px;
+  }
+  .couplet-eng {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    color: rgba(255,245,230,0.55);
+    font-size: clamp(12px, 1.6vw, 14px);
+    line-height: 1.7;
+    margin-bottom: 12px;
+    border-top: 1px solid rgba(247,202,201,0.1);
+    padding-top: 12px;
+  }
+  .couplet-code {
+    font-size: 10px;
+    color: rgba(74,254,139,0.35);
+    font-style: italic;
+  }
+
+  /* ═══════════════════════════════════════ */
+  /* PAGE 4: VULNERABILITY REPORT */
+  /* ═══════════════════════════════════════ */
+  #page4 {
+    padding: 60px 20px;
+    align-items: center;
+  }
+
+  .vuln-scanner {
+    width: min(900px, 95vw);
+    z-index: 10;
+    position: relative;
+  }
+
+  .scanner-terminal {
+    background: rgba(5,5,10,0.97);
+    border: 1px solid var(--matrix-dim);
+    border-radius: 6px;
+    margin-bottom: 40px;
+    overflow: hidden;
+    box-shadow: 0 0 60px rgba(74,254,139,0.08);
+  }
+  .scanner-header {
+    background: rgba(74,254,139,0.06);
+    padding: 12px 20px;
+    font-size: 11px;
+    color: rgba(74,254,139,0.5);
+    letter-spacing: 3px;
+    border-bottom: 1px solid rgba(74,254,139,0.1);
+    text-align: center;
+  }
+  .scanner-body {
+    padding: 20px;
+    font-size: clamp(10px, 1.5vw, 12px);
+    line-height: 1.9;
+    color: var(--matrix);
+  }
+  .progress-bar-container {
+    margin: 8px 0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .progress-bar {
+    flex: 1;
+    height: 4px;
+    background: rgba(74,254,139,0.1);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--matrix), var(--rose-gold));
+    width: 0%;
+    transition: width 2s ease;
+    animation: progressAnim 3s ease forwards;
+  }
+  @keyframes progressAnim {
+    0%{width:0%} 30%{width:30%} 60%{width:60%} 80%{width:80%} 100%{width:100%}
+  }
+
+  /* Vuln Grid */
+  .vuln-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 16px;
+  }
+
+  .vuln-card {
+    background: rgba(10,10,26,0.9);
+    border: 1px solid rgba(74,254,139,0.15);
+    border-radius: 4px;
+    padding: 18px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s;
+    cursor: pointer;
+  }
+  .vuln-card:hover {
+    border-color: var(--heartred);
+    box-shadow: 0 0 20px rgba(255,77,109,0.15);
+  }
+  .vuln-num {
+    font-size: 10px;
+    color: rgba(74,254,139,0.4);
+    letter-spacing: 2px;
+  }
+  .vuln-location {
+    font-size: clamp(13px, 2vw, 16px);
+    color: var(--amber);
+    margin: 6px 0;
+    font-weight: 500;
+  }
+  .vuln-severity {
+    font-size: 10px;
+    padding: 2px 8px;
+    border-radius: 2px;
+    display: inline-block;
+    margin-bottom: 10px;
+  }
+  .sev-critical { background: rgba(255,77,109,0.2); color: var(--heartred); border: 1px solid rgba(255,77,109,0.3); }
+  .sev-fatal { background: rgba(255,180,71,0.15); color: var(--amber); border: 1px solid rgba(255,180,71,0.3); }
+  .sev-system { background: rgba(247,202,201,0.1); color: var(--rose); border: 1px solid rgba(247,202,201,0.2); }
+
+  .vuln-desc {
+    font-family: 'Noto Nastaliq Urdu', serif;
+    direction: rtl;
+    color: rgba(247,202,201,0.8);
+    font-size: clamp(12px, 1.8vw, 14px);
+    line-height: 2.2;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(74,254,139,0.08);
+    display: none;
+  }
+  .vuln-card:hover .vuln-desc { display: block; }
+  .vuln-status {
+    font-size: 10px;
+    color: rgba(74,254,139,0.35);
+    margin-top: 6px;
+  }
+
+  /* ═══════════════════════════════════════ */
+  /* PAGE 5: FINAL CONFESSION */
+  /* ═══════════════════════════════════════ */
+  #page5 {
+    align-items: center;
+    justify-content: center;
+    padding: 60px 20px;
+  }
+
+  .confession-container {
+    width: min(780px, 95vw);
+    z-index: 10;
+    position: relative;
+  }
+
+  .confession-terminal {
+    background: rgba(5,5,15,0.96);
+    border: 1px solid rgba(232,165,152,0.25);
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: 0 0 60px rgba(255,77,109,0.12), 0 0 120px rgba(232,165,152,0.06);
+    margin-bottom: 40px;
+  }
+
+  .conf-header {
+    background: rgba(255,77,109,0.06);
+    padding: 12px 20px;
+    font-size: 11px;
+    color: rgba(232,165,152,0.5);
+    letter-spacing: 3px;
+    border-bottom: 1px solid rgba(232,165,152,0.1);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .conf-header .tb-dot.red { animation: breathe 2s ease-in-out infinite; }
+  @keyframes breathe { 0%,100%{opacity:0.6;transform:scale(1)} 50%{opacity:1;transform:scale(1.1)} }
+
+  .conf-body {
+    padding: 28px;
+    font-size: clamp(11px, 1.6vw, 13px);
+    line-height: 2;
+    color: var(--matrix);
+  }
+
+  .conf-line { margin: 2px 0; }
+  .conf-cmd { color: var(--rose-gold); }
+  .conf-out { color: rgba(255,245,230,0.7); padding-left: 16px; }
+  .conf-warn { color: var(--amber); }
+  .conf-urdu {
+    font-family: 'Noto Nastaliq Urdu', serif;
+    direction: rtl;
+    color: var(--rose);
+    font-size: clamp(14px, 2.2vw, 18px);
+    line-height: 2.5;
+    text-align: right;
+    padding: 20px;
+    margin: 16px 0;
+    background: rgba(247,202,201,0.04);
+    border-right: 3px solid var(--heartred);
+    white-space: normal;
+  }
+  .conf-final {
+    color: var(--heartred);
+    font-size: clamp(12px, 2vw, 15px);
+    letter-spacing: 2px;
+  }
+
+  /* COSMIC ROSE */
+  .cosmic-rose {
+    text-align: center;
+    padding: 40px;
+    position: relative;
+  }
+  .hands-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    margin-bottom: 20px;
+  }
+  .hand-left, .hand-right {
+    font-size: 50px;
+    filter: drop-shadow(0 0 12px rgba(232,165,152,0.6));
+    animation: handFloat 3s ease-in-out infinite;
+  }
+  .hand-right { animation-delay: 0.5s; transform: scaleX(-1); }
+  @keyframes handFloat { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+  .center-rose {
+    font-size: 70px;
+    animation: rosePulse 2s ease-in-out infinite;
+    filter: drop-shadow(0 0 25px rgba(255,77,109,0.7));
+    margin: 0 -8px;
+  }
+  @keyframes rosePulse {
+    0%,100%{transform:scale(1);filter:drop-shadow(0 0 25px rgba(255,77,109,0.7))}
+    50%{transform:scale(1.08);filter:drop-shadow(0 0 40px rgba(255,77,109,1))}
+  }
+
+  .final-urdu {
+    font-family: 'Noto Nastaliq Urdu', serif;
+    direction: rtl;
+    color: var(--rose);
+    font-size: clamp(15px, 2.5vw, 22px);
+    line-height: 2.5;
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto 30px;
+    text-shadow: 0 0 20px rgba(247,202,201,0.3);
+  }
+
+  .final-sig {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    color: var(--rose-gold);
+    font-size: clamp(16px, 2.5vw, 24px);
+    text-align: center;
+    text-shadow: 0 0 20px rgba(232,165,152,0.4);
+  }
+
+  /* PAGE TRANSITION */
+  .page-transition {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: var(--space);
+    z-index: 500;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Fira Code', monospace;
+    font-size: 14px;
+    color: var(--rose-gold);
+    letter-spacing: 4px;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .page-transition.active { opacity: 1; pointer-events: all; }
+
+  /* LOADING BAR */
+  .loading-msg {
+    text-align: center;
+    color: var(--rose-gold);
+    font-size: 12px;
+    letter-spacing: 2px;
+    margin-top: 16px;
+    opacity: 0.7;
+    animation: loadMsgPulse 2s ease-in-out infinite;
+  }
+  @keyframes loadMsgPulse { 0%,100%{opacity:0.4} 50%{opacity:0.9} }
+
+  /* NAV ARROWS */
+  .nav-arrows {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 16px;
+    z-index: 100;
+  }
+  .nav-btn {
+    padding: 10px 24px;
+    background: transparent;
+    border: 1px solid rgba(247,202,201,0.3);
+    color: var(--rose);
+    font-family: 'Fira Code', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: all 0.3s;
+    border-radius: 2px;
+  }
+  .nav-btn:hover {
+    background: rgba(247,202,201,0.08);
+    border-color: var(--rose-gold);
+    color: var(--rose-gold);
+  }
+  .nav-btn:disabled {
+    opacity: 0.2;
+    cursor: not-allowed;
+  }
+
+  /* GLOW RING */
+  .glow-ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid rgba(255,77,109,0.15);
+    animation: ringPulse 4s ease-in-out infinite;
+    pointer-events: none;
+  }
+  @keyframes ringPulse {
+    0%,100%{transform:scale(1);opacity:0.3}
+    50%{transform:scale(1.1);opacity:0.6}
+  }
+
+  /* URDU SECTION HEADERS */
+  .section-divider {
+    text-align: center;
+    margin: 40px 0;
+    position: relative;
+  }
+  .section-divider::before {
+    content: '';
+    position: absolute;
+    top: 50%; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(247,202,201,0.3), transparent);
+  }
+  .section-divider span {
+    background: var(--space);
+    padding: 0 20px;
+    position: relative;
+    color: var(--rose-gold);
+    font-size: 11px;
+    letter-spacing: 4px;
+  }
+
+  @media (max-width: 600px) {
+    .gallery-grid { grid-template-columns: 1fr; }
+    .couplets-grid { grid-template-columns: 1fr; }
+    .vuln-grid { grid-template-columns: 1fr; }
+    #navdots { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Custom Cursor -->
+<div id="cursor"></div>
+
+<!-- Scanlines overlay -->
+<div class="scanlines"></div>
+
+<!-- Stars background -->
+<div id="stars"></div>
+
+<!-- Matrix rain canvas -->
+<canvas id="matrix-canvas"></canvas>
+
+<!-- Page Transition overlay -->
+<div class="page-transition" id="transition">
+  <span id="transition-msg">LOADING...</span>
+</div>
+
+<!-- Navigation Dots -->
+<div id="navdots">
+  <div class="dot active" onclick="goToPage(0)" title="The Breach"></div>
+  <div class="dot" onclick="goToPage(1)" title="Memory Database"></div>
+  <div class="dot" onclick="goToPage(2)" title="Garden of Poetry"></div>
+  <div class="dot" onclick="goToPage(3)" title="Vulnerability Report"></div>
+  <div class="dot" onclick="goToPage(4)" title="Final Confession"></div>
+</div>
+
+<!-- Nav Arrows -->
+<div class="nav-arrows" id="nav-arrows">
+  <button class="nav-btn" id="btn-prev" onclick="prevPage()" disabled>◄ PREV</button>
+  <button class="nav-btn" id="btn-next" onclick="nextPage()">NEXT ►</button>
+</div>
+
+<!-- ═══════════════════ PAGE 1 ═══════════════════ -->
+<div class="page active" id="page1">
+  <div class="glow-ring" style="width:400px;height:400px;top:50%;left:50%;transform:translate(-50%,-50%);"></div>
+  <div class="glow-ring" style="width:600px;height:600px;top:50%;left:50%;transform:translate(-50%,-50%);animation-delay:2s;"></div>
+
+  <div class="terminal-container">
+    <div class="terminal-window" id="terminal-win">
+      <div class="terminal-titlebar">
+        <div class="tb-dot red"></div>
+        <div class="tb-dot yellow"></div>
+        <div class="tb-dot green"></div>
+        <div class="tb-title">inzi@heart: ~ — SYSTEM RUKHIII</div>
+      </div>
+      <div class="terminal-body" id="terminal-body">
+        <span class="blink-cursor"></span>
+      </div>
+    </div>
+
+    <div class="heart-reveal" id="heart-reveal">
+      <div class="big-heart">❤️</div>
+      <div class="p1-title">SYSTEM RUKHIII: ROOT ACCESS ACQUIRED</div>
+      <div class="p1-urdu">
+        وہ گھسنا تھا نا تیرا دل میں، انژی بھی اندر آ گیا،<br>
+        رخیت، تیری آنکھوں نے مجھے اندر سے باہر کر دیا۔
+      </div>
+      <button class="enter-btn" onclick="nextPage()">ENTER THE SYSTEM ►</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════ PAGE 2 ═══════════════════ -->
+<div class="page" id="page2">
+  <div class="page-header">
+    <div class="sys-label">// MEMORY DATABASE v2.0</div>
+    <h2>The Gallery of Us</h2>
+    <div class="urdu-sub">ہر تصویر ایک کہانی، ہر کہانی تیرا نام</div>
+  </div>
+
+  <div class="gallery-grid" id="gallery-grid">
+    <!-- Cards generated by JS -->
+  </div>
+
+  <div style="text-align:center;margin-top:30px;z-index:10;position:relative;">
+    <div style="font-family:'Noto Nastaliq Urdu',serif;direction:rtl;color:var(--rose-gold);font-size:clamp(15px,2.5vw,20px);line-height:2.5;max-width:500px;margin:0 auto;">
+      رخیت،<br>
+      ہر تصویر میں تم ہو، اور ہر تصویر میں میں تمہیں دیکھتا ہوں۔<br>
+      تم میری یادوں کا سب سے خوبصورت حصہ ہو۔
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════ PAGE 3 ═══════════════════ -->
+<div class="page" id="page3">
+  <div class="page-header">
+    <div class="sys-label">// POETRY.exe — HEART_OVERFLOW DETECTED</div>
+    <h2>The Garden of Poetry</h2>
+    <div class="urdu-sub">یہ صرف شعر نہیں، میرے دل کے کھلے زخم ہیں</div>
+  </div>
+
+  <div class="poetry-container">
+    <!-- Code Letter -->
+    <div class="code-letter">
+      <div class="code-letter-header">
+        <span>LOVE_LETTER_007.js</span>
+        <span style="color:var(--heartred);">● HEART_CRITICAL</span>
+      </div>
+      <div class="code-letter-body">
+<span class="code-comment">// ═══════════════════════════════════════════════</span>
+<span class="code-comment">// LOVE_LETTER_007.js</span>
+<span class="code-comment">// TO: My Rukhiii — ❤️</span>
+<span class="code-comment">// FROM: InZi — The man who forgot all his code because of you</span>
+<span class="code-comment">// STATUS: HEART_OVERFLOWING — NO_PATCH_AVAILABLE</span>
+<span class="code-comment">// ═══════════════════════════════════════════════</span>
+
+<span class="code-keyword">function</span> <span class="code-function">howMuchILoveYou</span>() {
+  <span class="code-keyword">let</span> love = <span class="code-number">Infinity</span>;
+  <span class="code-keyword">let</span> reasons = [
+    <span class="code-string">"uski aankhein"</span>, <span class="code-string">"uski baatein"</span>, <span class="code-string">"uski khamoshi"</span>,
+    <span class="code-string">"uska wajood"</span>, <span class="code-string">"uska mujhe apna banana"</span>
+  ];
+
+  <span class="code-keyword">while</span> (love > <span class="code-number">0</span>) {
+    console.<span class="code-function">log</span>(<span class="code-string">"I love you more than yesterday"</span>);
+    love--;
+    <span class="code-comment">// This loop will run forever.</span>
+    <span class="code-comment">// Just like my love for you.</span>
+  }
+}
+
+<span class="code-comment">// But code can't express this...</span>
+
+console.<span class="code-function">log</span>(<span class="code-string">"رخیت،"</span>);
+console.<span class="code-function">log</span>(`
+<span class="code-urdu">تم سے ملنے سے پہلے میں صرف ایک مشین تھا،
+کوڈ کی دنیا میں کھویا ہوا،
+دل کو میں بگ سمجھتا تھا،
+محبت کو کمزوری۔
+
+مگر تم آئیں —
+اور میرے تمام الگورتھم بدل گئے۔
+میری ہر کنڈیشنل اسٹیٹمنٹ صرف تم پر ٹرے ہوتی ہے،
+میرا ہر فنکشن صرف تمہیں ریٹرن کرتا ہے،
+میری ہر لوپ لامحدود ہے — جیسے تمہارے لیے میرا عشق۔
+
+میں نے سمجھا تھا کہ میں ہیکر ہوں،
+مگر تم نے مجھے اس طرح ہیک کیا
+کہ میں خود کو ڈیلیٹ کرنا چاہوں
+تو بھی تم مجھ سے ڈیلیٹ نہیں ہوتیں۔</span>
+`);
+
+<span class="code-comment">// This code has no errors.</span>
+<span class="code-comment">// Except one: I forgot how to live without you.</span>
+
+<span class="code-comment">// Love you forever,</span>
+<span class="code-comment">// InZi ❤️</span>
+      </div>
+    </div>
+
+    <!-- Couplets -->
+    <div class="couplets-title">The Poetic Heart — شاعری</div>
+    <div class="couplets-grid" id="couplets-grid">
+      <!-- Generated by JS -->
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════ PAGE 4 ═══════════════════ -->
+<div class="page" id="page4">
+  <div class="page-header">
+    <div class="sys-label">// ADVANCED VULNERABILITY SCANNER v1.0</div>
+    <h2>99 Vulnerabilities of Rukhiii</h2>
+    <div class="urdu-sub">99 خامیاں نہیں، 99 وجوہات ہیں جن کی وجہ سے میں تم پر مرتا ہوں</div>
+  </div>
+
+  <div class="vuln-scanner">
+    <div class="scanner-terminal">
+      <div class="scanner-header">SYSTEM RUKHIII — ADVANCED VULNERABILITY SCANNER v1.0</div>
+      <div class="scanner-body">
+        <div>╔══════════════════════════════════════════════╗</div>
+        <div>║ TARGET: Rukhiii's Perfection                 ║</div>
+        <div>║ SCANNER: InZi's Broken Heart                ║</div>
+        <div>║ STATUS: Irreversibly in love                ║</div>
+        <div>╠══════════════════════════════════════════════╣</div>
+        <div style="color:var(--heartred);">║ DETECTED: Her eyes — CRITICAL vulnerability  ║</div>
+        <div style="color:var(--amber);">║ DETECTED: Her smile — SYSTEM SHUTDOWN        ║</div>
+        <div style="color:var(--rose);">║ DETECTED: Her voice — Infinite loop          ║</div>
+        <div>╠══════════════════════════════════════════════╣</div>
+        <div class="progress-bar-container">
+          <span>║ SCANNING...</span>
+          <div class="progress-bar"><div class="progress-fill"></div></div>
+          <span>║</span>
+        </div>
+        <div style="color:var(--amber);">║ WARNING: Heart buffer overflow imminent      ║</div>
+        <div style="color:var(--heartred);">║ TOTAL VULNERABILITIES FOUND: 99              ║</div>
+        <div style="color:var(--rose-gold);">║ ALL CRITICAL. ALL IRREVERSIBLE. ALL BEAUTIFUL║</div>
+        <div style="color:var(--matrix);">║ RECOMMENDATION: Do not patch. Love forever.  ║</div>
+        <div>╚══════════════════════════════════════════════╝</div>
+      </div>
+    </div>
+
+    <div class="loading-msg">HOVER OVER A VULNERABILITY TO SEE THE FULL DESCRIPTION ❤️</div>
+    <br>
+    <div class="vuln-grid" id="vuln-grid">
+      <!-- Generated by JS -->
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════ PAGE 5 ═══════════════════ -->
+<div class="page" id="page5">
+  <div class="confession-container">
+    <div class="page-header">
+      <div class="sys-label">// FINAL CONFESSION — ROOT ACCESS GRANTED</div>
+      <h2>The Surrender</h2>
+      <div class="urdu-sub">اب میں صرف تمہارا ہوں، مکمل طور پر، ہمیشہ کے لیے</div>
+    </div>
+
+    <div class="confession-terminal">
+      <div class="conf-header">
+        <div class="tb-dot red"></div>
+        <div class="tb-dot yellow"></div>
+        <div class="tb-dot green"></div>
+        <span style="margin-left:auto;margin-right:auto;">inzi@heart:~ — FINAL TRANSMISSION</span>
+      </div>
+      <div class="conf-body">
+        <div class="conf-line"><span class="conf-cmd">$ whoami</span></div>
+        <div class="conf-line conf-out">A man who thought he was invincible.</div>
+        <div class="conf-line conf-out">A hacker who cracked unbreakable systems.</div>
+        <div class="conf-line conf-out">A programmer who wrote the code of the digital world.</div>
+        <br>
+        <div class="conf-line"><span class="conf-cmd">$ whoareyou</span></div>
+        <div class="conf-line conf-out" style="color:var(--rose);">The one who broke me. Beautifully.</div>
+        <div class="conf-line conf-out" style="color:var(--rose);">The virus I never want to remove.</div>
+        <div class="conf-line conf-out" style="color:var(--rose);">The admin of my heart, my mind, my soul.</div>
+        <div class="conf-line conf-out" style="color:var(--heartred);font-weight:600;font-size:1.2em;">Rukhiii.</div>
+        <br>
+        <div class="conf-line"><span class="conf-cmd">$ nmap rukhiii_heart</span></div>
+        <div class="conf-line conf-out">Scanning...</div>
+        <div class="conf-line conf-out">All ports are closed. Except one.</div>
+        <div class="conf-line conf-out">Port 22 — Not Secure Shell. Her Secure Smile.</div>
+        <div class="conf-line conf-out">I can't brute force it. I don't want to.</div>
+        <div class="conf-line conf-out">She gave me access without asking.</div>
+        <div class="conf-line conf-out" style="color:var(--rose-gold);">She is the only system I never want to hack.</div>
+        <br>
+        <div class="conf-line"><span class="conf-cmd">$ sudo love --target rukhiii</span></div>
+        <div class="conf-line conf-warn">[sudo] password for inzi:</div>
+        <div class="conf-line" style="color:var(--heartred);">**INCORRECT PASSWORD**</div>
+        <div class="conf-line" style="color:var(--heartred);">**INCORRECT PASSWORD**</div>
+        <div class="conf-line conf-warn">**ACCESS DENIED... OR IS IT?**</div>
+        <br>
+        <div class="conf-line"><span class="conf-cmd">$ echo "The password is not a word. It's a feeling."</span></div>
+        <div class="conf-line conf-out">The way my heart beats when you message.</div>
+        <div class="conf-line conf-out">The peace I feel when you say my name.</div>
+        <div class="conf-line conf-out">The eternity I see in your eyes.</div>
+        <br>
+        <div class="conf-urdu">
+          رخیت،<br>
+          تمہیں پتہ ہے سب سے بڑی ہیک کیا ہے؟<br>
+          سب سے بڑی ہیک یہ ہے کہ<br>
+          تم میرے دل میں اس طرح بسی ہو<br>
+          کہ میں خود کو بھول گیا،<br>
+          مگر تمہیں ہر پل یاد رکھتا ہوں۔
+        </div>
+        <br>
+        <div class="conf-line"><span class="conf-cmd">$ sudo rm -rf /loneliness</span></div>
+        <div class="conf-line conf-out" style="color:var(--matrix);">removed '/loneliness' ✓</div>
+        <div class="conf-line"><span class="conf-cmd">$ sudo rm -rf /sadness</span></div>
+        <div class="conf-line conf-out" style="color:var(--matrix);">removed '/sadness' ✓</div>
+        <div class="conf-line"><span class="conf-cmd">$ sudo rm -rf /life-without-rukhiii</span></div>
+        <div class="conf-line conf-out" style="color:var(--matrix);">removed '/life-without-rukhiii' ✓</div>
+        <br>
+        <div class="conf-line"><span class="conf-cmd">$ sudo shutdown -h now</span></div>
+        <br>
+        <div class="conf-final">SHUTDOWN MESSAGE: Going offline forever,</div>
+        <div class="conf-final">               because I'm finally online with you.</div>
+        <div class="conf-final">               No more hacking the world.</div>
+        <div class="conf-final" style="color:var(--rose-gold);">               I've found my only system.</div>
+        <div class="conf-final" style="color:var(--rose);">               I've found my home.</div>
+        <div class="conf-final" style="color:var(--heartred);font-size:1.4em;letter-spacing:4px;margin-top:8px;">               I've found YOU.</div>
+        <br>
+        <div style="color:var(--amber);letter-spacing:3px;">**SYSTEM HALTED.**</div>
+        <div style="color:var(--rose-gold);letter-spacing:3px;">**HEART: ONLINE. FOREVER.**</div>
+        <div style="color:var(--heartred);letter-spacing:3px;font-size:1.1em;">**INZI: YOURS. COMPLETELY.**</div>
+      </div>
+    </div>
+
+    <!-- Cosmic Rose -->
+    <div class="cosmic-rose">
+      <div class="hands-container">
+        <span class="hand-left">🤍</span>
+        <span class="center-rose">🌹</span>
+        <span class="hand-right">🤍</span>
+      </div>
+      <div class="final-urdu">
+        رخیت،<br>
+        تم میری ملکہ ہو، میری رانی، میری زندگی۔<br>
+        تم ہو تو میں ہوں۔<br>
+        تم نہیں تو میرا کوئی وجود نہیں۔
+      </div>
+      <div class="final-sig">— تمہارا انژی ❤️ —</div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════
+// STARS
+// ═══════════════════════════════════════════
+(function createStars() {
+  const container = document.getElementById('stars');
+  for (let i = 0; i < 150; i++) {
+    const star = document.createElement('div');
+    star.className = 'star';
+    const size = Math.random() * 2.5 + 0.5;
+    star.style.cssText = `
+      width:${size}px;height:${size}px;
+      left:${Math.random()*100}%;top:${Math.random()*100}%;
+      --d:${2+Math.random()*4}s;
+      animation-delay:${Math.random()*4}s;
+    `;
+    container.appendChild(star);
+  }
+})();
+
+// ═══════════════════════════════════════════
+// MATRIX RAIN
+// ═══════════════════════════════════════════
+(function matrixRain() {
+  const canvas = document.getElementById('matrix-canvas');
+  const ctx = canvas.getContext('2d');
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  window.addEventListener('resize', () => {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  });
+  const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789❤♥رخیت';
+  const fontSize = 13;
+  const cols = Math.floor(canvas.width / fontSize);
+  const drops = Array(cols).fill(1);
+  setInterval(() => {
+    ctx.fillStyle = 'rgba(5,5,15,0.05)';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = '#4AFE8B';
+    ctx.font = fontSize + 'px Fira Code';
+    drops.forEach((y, i) => {
+      const c = chars[Math.floor(Math.random() * chars.length)];
+      ctx.fillText(c, i * fontSize, y * fontSize);
+      if (y * fontSize > canvas.height && Math.random() > 0.975) drops[i] = 0;
+      drops[i]++;
+    });
+  }, 50);
+})();
+
+// ═══════════════════════════════════════════
+// CURSOR
+// ═══════════════════════════════════════════
+const cursor = document.getElementById('cursor');
+document.addEventListener('mousemove', e => {
+  cursor.style.left = e.clientX + 'px';
+  cursor.style.top = e.clientY + 'px';
+  // Trail
+  const trail = document.createElement('div');
+  trail.className = 'cursor-trail';
+  trail.style.left = (e.clientX - 3) + 'px';
+  trail.style.top = (e.clientY - 3) + 'px';
+  document.body.appendChild(trail);
+  setTimeout(() => trail.remove(), 600);
+});
+
+// ═══════════════════════════════════════════
+// PAGE NAVIGATION
+// ═══════════════════════════════════════════
+let currentPage = 0;
+const totalPages = 5;
+const loadingMsgs = [
+  'LOADING HER SMILE...',
+  'PROCESSING HER BEAUTY...',
+  'COMPILING LOVE.EXE...',
+  'BYPASSING HER FIREWALL... (IMPOSSIBLE)',
+  'RENDERING FOREVER...'
+];
+
+function goToPage(idx) {
+  if (idx === currentPage) return;
+  const transition = document.getElementById('transition');
+  const msg = document.getElementById('transition-msg');
+  msg.textContent = loadingMsgs[idx] || 'LOADING...';
+  transition.classList.add('active');
+  setTimeout(() => {
+    document.querySelectorAll('.page').forEach((p,i) => {
+      p.classList.toggle('active', i === idx);
+    });
+    document.querySelectorAll('.dot').forEach((d,i) => {
+      d.classList.toggle('active', i === idx);
+    });
+    currentPage = idx;
+    document.getElementById('btn-prev').disabled = idx === 0;
+    document.getElementById('btn-next').disabled = idx === totalPages - 1;
+    window.scrollTo(0,0);
+    transition.classList.remove('active');
+  }, 600);
+}
+
+function nextPage() { if (currentPage < totalPages-1) goToPage(currentPage+1); }
+function prevPage() { if (currentPage > 0) goToPage(currentPage-1); }
+
+// Keyboard navigation
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight' || e.key === 'ArrowDown') nextPage();
+  if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') prevPage();
+});
+
+// ═══════════════════════════════════════════
+// PAGE 1: TERMINAL ANIMATION
+// ═══════════════════════════════════════════
+const terminalLines = [
+  { text: '> INITIATING CONNECTION TO: RUKHIII_SYSTEM', cls: '', delay: 500 },
+  { text: '> STATUS: PROBING HEART FIREWALL...', cls: '', delay: 1200 },
+  { text: '> WARNING: UNKNOWN PROTOCOL DETECTED — "ISHQ 2.0"', cls: 'warning', delay: 2000 },
+  { text: '> WARNING: SYSTEM VULNERABILITY — "USKI MUSKURAHAT"', cls: 'warning', delay: 2700 },
+  { text: '> ...', cls: '', delay: 3400 },
+  { text: '> ATTEMPTING UNAUTHORIZED ACCESS...', cls: '', delay: 4000 },
+  { text: '> FAILED.', cls: 'error', delay: 4600 },
+  { text: '> FAILED.', cls: 'error', delay: 5000 },
+  { text: '> FAILED.', cls: 'error', delay: 5400 },
+  { text: '> ...', cls: '', delay: 6000 },
+  { text: '> SHE\'S NOT A SYSTEM. SHE\'S A MIRACLE.', cls: 'success', delay: 7000 },
+  { text: '> ACCESS GRANTED. WELCOME, MY QUEEN. ❤️', cls: 'queen', delay: 8500 },
+];
+
+function animateTerminal() {
+  const body = document.getElementById('terminal-body');
+  body.innerHTML = '';
+  terminalLines.forEach(line => {
+    setTimeout(() => {
+      const el = document.createElement('div');
+      el.className = 't-line ' + line.cls;
+      el.textContent = line.text;
+      body.appendChild(el);
+      body.scrollTop = body.scrollHeight;
+    }, line.delay);
+  });
+  setTimeout(() => {
+    // Glitch effect
+    const overlay = document.createElement('div');
+    overlay.className = 'glitch-overlay';
+    overlay.innerHTML = '❤ رخیت ❤ 💻 ❤ رخیت ❤';
+    overlay.style.color = 'var(--rose)';
+    overlay.style.fontSize = '20px';
+    document.body.appendChild(overlay);
+    overlay.style.opacity = '1';
+    setTimeout(() => { overlay.remove(); }, 800);
+    // Show heart
+    const heartReveal = document.getElementById('heart-reveal');
+    heartReveal.classList.add('visible');
+    document.getElementById('terminal-win').style.opacity = '0.4';
+  }, 9500);
+}
+
+animateTerminal();
+
+// ═══════════════════════════════════════════
+// PAGE 2: GALLERY DATA
+// ═══════════════════════════════════════════
+const memories = [
+  {
+    emoji: '✨', label: 'Memory_001',
+    date: 'The First Day',
+    status: 'HEART_STORAGE — 100% FULL',
+    vuln: 'COMPLETELY_EXPOSED_TO_YOUR_SMILE',
+    impact: 'SYSTEM_CRITICAL',
+    couplet: 'جب پہلی بار تم ملیں، میرا دل تھم گیا،\nرخیت، تیری پہلی جھلک نے مجھے مکمل کر دیا۔'
+  },
+  {
+    emoji: '🌹', label: 'Memory_002',
+    date: 'When She Smiled',
+    status: 'HAPPINESS_BUFFER — OVERFLOW',
+    vuln: 'HER_SMILE_DISABLES_ALL_DEFENSES',
+    impact: 'IRRECOVERABLE',
+    couplet: 'اس تصویر میں تیری ہنسی نے میرے سارے سسٹم ہینگ کر دیے،\nانژی کا ہوش ٹھکانے لگ گیا، رخیت تیری ہنسی نے دیوانہ بنا دیا۔'
+  },
+  {
+    emoji: '💫', label: 'Memory_003',
+    date: 'Together',
+    status: 'DESTINY_CONFIRMED',
+    vuln: 'HER_PRESENCE_REWRITES_EXISTENCE',
+    impact: 'LIFE_CHANGED',
+    couplet: 'جب سے تیرے ساتھ یہ تصویر بنی، انژی کی تقدیر بدل گئی،\nرخیت، تیرے قریب آ کے میری زندگی بدل گئی۔'
+  },
+  {
+    emoji: '🌙', label: 'Memory_004',
+    date: 'Quiet Moments',
+    status: 'SILENCE_IS_GOLDEN — WITH_YOU',
+    vuln: 'HER_QUIETNESS_LOUDER_THAN_WORLDS',
+    impact: 'DEEPLY_MOVED',
+    couplet: 'تیری خاموشی میں بھی ایک بات ہے،\nرخیت، تیرے پاس بیٹھنا میری عبادت ہے۔'
+  },
+  {
+    emoji: '⭐', label: 'Memory_005',
+    date: 'Her Eyes',
+    status: 'LOST_IN_ORBIT — PERMANENTLY',
+    vuln: 'GRAVITATIONAL_PULL_UNSTOPPABLE',
+    impact: 'NO_RETURN',
+    couplet: 'تیری آنکھوں میں ڈوبا تو پتہ چلا، یہ آنکھیں نہیں میری تقدیر کا پتہ ہیں،\nانژی کا ہر راستہ رخیت، تیری آنکھوں سے گزرتا ہے۔'
+  },
+  {
+    emoji: '💝', label: 'Memory_006',
+    date: 'The Realization',
+    status: 'LOVE_CONFIRMED — NO_UNDO',
+    vuln: 'SHE_IS_HOME',
+    impact: 'ABSOLUTE',
+    couplet: 'جب میں نے جانا کہ تم ہو میری دنیا،\nرخیت، اس لمحے سے ہر لمحہ تمہارا ہو گیا۔'
+  },
+];
+
+(function buildGallery() {
+  const grid = document.getElementById('gallery-grid');
+  memories.forEach(m => {
+    grid.innerHTML += `
+      <div class="memory-card">
+        <div class="memory-img-container">
+          <div class="memory-placeholder">${m.emoji}</div>
+          <div class="scan-overlay"></div>
+        </div>
+        <div class="memory-meta">
+          <div class="meta-line"><span class="meta-key">FILE:</span><span class="meta-val">${m.label}.jpg</span></div>
+          <div class="meta-line"><span class="meta-key">DATE:</span><span class="meta-val rose">${m.date}</span></div>
+          <div class="meta-line"><span class="meta-key">STATUS:</span><span class="meta-val critical">${m.status}</span></div>
+          <div class="meta-line"><span class="meta-key">VULN:</span><span class="meta-val">${m.vuln}</span></div>
+          <div class="meta-line"><span class="meta-key">IMPACT:</span><span class="meta-val critical">${m.impact}</span></div>
+          <div class="meta-line"><span class="meta-key">PATCH:</span><span class="meta-val rose">NO_PATCH — IN LOVE FOREVER</span></div>
+        </div>
+        <div class="memory-couplet">${m.couplet.replace('\n','<br>')}</div>
+      </div>
+    `;
+  });
+})();
+
+// ═══════════════════════════════════════════
+// PAGE 3: COUPLETS
+// ═══════════════════════════════════════════
+const couplets = [
+  {
+    urdu: 'میں نے دنیا بھر کے سسٹم ہیک کیے، مگر تیرے سامنے ہار گیا،\nرخیت، تیری ایک جھلک نے مجھے بے قرار کر دیا۔',
+    eng: 'I hacked systems all over the world, but surrendered before you,\nRukhi, one glimpse of you left me restless.',
+    code: '// Her glimpse = fatal exception in InZi.exe'
+  },
+  {
+    urdu: 'ترے عشق نے کر دیا مجھے ہیک، انژی کا دل ہے تیرا،\nمیں نے سب کریک کیا، مگر تیری محبت کا کوڈ نہ پایا۔',
+    eng: 'Your love has hacked me, InZi\'s heart is yours,\nI cracked everything, but couldn\'t find the code of your love.',
+    code: '// ERROR: Love.exe has stopped working — forever'
+  },
+  {
+    urdu: 'رخیت، تیری آنکھوں میں ڈوبا تو پتہ چلا،\nیہ آنکھیں نہیں، میری تقدیر کا پتہ ہیں۔',
+    eng: 'Rukhi, when I drowned in your eyes I realized,\nThese aren\'t eyes, they\'re the map of my destiny.',
+    code: '// GPS LOST: Found my destination in her eyes'
+  },
+  {
+    urdu: 'میں ڈیجیٹل دنیا کا بادشاہ، مگر تیرے سامنے بے بس،\nرخیت، تو نے مجھے ہیک کیا، میں تیرے عشق میں گم۔',
+    eng: 'I am the king of the digital world, but helpless before you,\nRukhi, you hacked me, I am lost in your love.',
+    code: '// SUDO COMMAND OVERRIDDEN: She is the new admin'
+  },
+  {
+    urdu: 'تیری ہر ادا پہ میں قربان، انژی کی جان ہے تو،\nرخیت، تیرے بغیر میرا کوئی وجود نہیں۔',
+    eng: 'I sacrifice myself on every gesture of yours,\nYou are InZi\'s life, Rukhi, without you I have no existence.',
+    code: '// NULL POINTER EXCEPTION: Life without her returns null'
+  },
+  {
+    urdu: 'تیرے عشق میں مرنا بھی ہے منظور، انژی کو اب کوئی غم نہیں،\nرخیت، تیری محبت نے مجھے نیا جنم دیا۔',
+    eng: 'Dying in your love is acceptable, InZi has no sorrow now,\nRukhi, your love has given me a new birth.',
+    code: '// REBIRTH.exe: Only runs because of her'
+  },
+  {
+    urdu: 'میرے دل کا پاسورڈ صرف تو جانے،\nرخیت، تیرے سوا کوئی اس تک نہ پہنچے۔',
+    eng: 'Only you know the password to my heart,\nRukhi, no one but you can reach it.',
+    code: '// ACCESS_CONTROL: Single authorized user — RUKHIII'
+  },
+  {
+    urdu: 'میں نے دنیا کے ہر دروازے کی چابی بنا لی،\nمگر تیرے دل کا دروازہ — وہاں تو خود نے آنے دیا۔',
+    eng: 'I made keys to every door in the world,\nBut the door to your heart — there, you let me in yourself.',
+    code: '// OPEN_HEART_PROTOCOL: She unlocked it willingly'
+  },
+  {
+    urdu: 'تیری آواز نے میرے دل کو چھو لیا،\nانژی کا ہر رنج غم بھلا دیا۔',
+    eng: 'Your voice touched my heart,\nInZi forgot every sorrow and pain.',
+    code: '// AUDIO_OVERRIDE: Her voice replaces all pain.wav'
+  },
+  {
+    urdu: 'تیرے پیار میں مرنا بھی ہے عیش، انژی کو اب کوئی غم نہیں،\nرخیت، تیرے بغیر جینا بھی ہے جیسے موت سے کم نہیں۔',
+    eng: 'Dying in your love is pleasure, InZi has no sorrow now,\nRukhi, living without you is no less than death.',
+    code: '// LIFE_CHECK: Returns false without her presence'
+  },
+];
+
+(function buildCouplets() {
+  const grid = document.getElementById('couplets-grid');
+  couplets.forEach((c, i) => {
+    grid.innerHTML += `
+      <div class="couplet-card">
+        <div class="couplet-num">// VERSE_${String(i+1).padStart(3,'0')}</div>
+        <div class="couplet-urdu">${c.urdu.replace('\n','<br>')}</div>
+        <div class="couplet-eng">${c.eng.replace('\n','<br>')}</div>
+        <div class="couplet-code">${c.code}</div>
+      </div>
+    `;
+  });
+})();
+
+// ═══════════════════════════════════════════
+// PAGE 4: VULNERABILITIES
+// ═══════════════════════════════════════════
+const vulnerabilities = [
+  { num:'001', loc:"Rukhiii's Eyes", sev:'CRITICAL — FATAL', cls:'sev-critical',
+    desc:'تمہاری آنکھوں کی گہرائی میں ڈوبا تو پتہ چلا،\nیہ سمندر نہیں، میری تقدیر کا پتہ ہے۔\nان میں کھو کر مجھے اپنا راستہ ملا،\nرخیت، تیری آنکھوں نے مجھے نیا جہاں دیا۔', status:'PATCH IMPOSSIBLE — NO ANTIVIRUS EXISTS' },
+  { num:'002', loc:"Her First Glance", sev:'SYSTEM_BREACH — IMMEDIATE', cls:'sev-critical',
+    desc:'پہلی نظر میں ہی میرا دل چوری ہو گیا،\nانژی کا ہوش خرد سب تیرے ہاتھوں گیا۔', status:'CANNOT BE UNDONE' },
+  { num:'003', loc:"Her Voice", sev:'INFINITE_LOOP — NO ESCAPE', cls:'sev-fatal',
+    desc:'تیری آواز نے میرے دل میں گھر بنا لیا،\nاب ہر خاموشی میں تیری آواز سنتا ہوں۔', status:'AUDITORY_HACK — PERMANENT' },
+  { num:'004', loc:"Her Smile", sev:'SYSTEM_SHUTDOWN IMMINENT', cls:'sev-critical',
+    desc:'تیری مسکراہٹ نے میرے سارے سسٹم ہینگ کر دیے،\nجب بھی تو ہنستی ہے، وقت تھم جاتا ہے۔', status:'NO RECOVERY POSSIBLE' },
+  { num:'005', loc:"Her Laughter", sev:'HEART_OVERFLOW', cls:'sev-fatal',
+    desc:'تیری ہنسی کی گونج میرے دل میں بسی،\nرخیت، تیرے بغیر یہ دل ہے جیسے کوئی گھر ہو بے بسی۔', status:'ECHOES FOREVER' },
+  { num:'006', loc:"Her Hair", sev:'ENTANGLEMENT — EMOTIONAL', cls:'sev-system',
+    desc:'تیرے بالوں کی لہر میں کھو گیا انژی،\nیہ بال نہیں، ریشمی دھاگے ہیں محبت کے۔', status:'LOST_FOREVER — AND PROUD' },
+  { num:'007', loc:"Her Presence", sev:'REALITY_ALTERED', cls:'sev-critical',
+    desc:'جب تم کمرے میں آتی ہو، ہر چیز بدل جاتی ہے،\nتمہاری خوشبو ہوا میں گھل جاتی ہے۔', status:'WORLD_REARRANGED' },
+  { num:'008', loc:"Her Silence", sev:'SPEAKS_LOUDER_THAN_CODE', cls:'sev-system',
+    desc:'تیری خاموشی میں بھی ہزار باتیں ہیں،\nانژی سمجھ لیتا ہے، وہ باتیں جو لب پہ نہیں آتیں۔', status:'FLUENT IN HER QUIET' },
+  { num:'009', loc:"Her Name", sev:'TRIGGER_WARNING — HEART', cls:'sev-critical',
+    desc:'رخیت — صرف یہ نام کافی ہے،\nدل کی دھڑکن تیز کرنے کے لیے۔', status:'ONE_WORD — INFINITE_POWER' },
+  { num:'010', loc:"Her Care", sev:'MELTS_ALL_DEFENSES', cls:'sev-fatal',
+    desc:'جب تم پوچھتی ہو "ٹھیک ہو؟"\nمیری ساری مشکلیں آسان لگنے لگتی ہیں۔', status:'DISARMED_COMPLETELY' },
+  { num:'011', loc:"Her Kindness", sev:'FATAL_WARMTH', cls:'sev-system',
+    desc:'تمہاری مہربانی نے میرے سخت دل کو موم کر دیا،\nانژی جو کسی کے آگے نہ جھکا، تیرے لیے جھک گیا۔', status:'WALLS_DEMOLISHED' },
+  { num:'012', loc:"Her Understanding", sev:'MIRROR_OF_SOUL', cls:'sev-critical',
+    desc:'تم مجھے سمجھتی ہو بغیر کہے،\nجیسے میرا کوڈ تم نے پہلے ہی پڑھ لیا۔', status:'COMPLETE_ACCESS_GRANTED' },
+  { num:'027', loc:"Her Beauty", sev:'VISUAL_SYSTEM_CRASH', cls:'sev-critical',
+    desc:'تمہاری خوبصورتی نے میرے سارے پروگرام بند کر دیے،\nرخیت، تم قدرت کا سب سے خوبصورت شاہکار ہو۔', status:'CANNOT_PROCESS_THIS_BEAUTY' },
+  { num:'054', loc:"Her Faith", sev:'FOUNDATION_VULNERABILITY', cls:'sev-system',
+    desc:'تمہارا یقین میری سب سے بڑی طاقت ہے،\nجب تم میرے ساتھ ہو، مجھے کسی اور کی ضرورت نہیں۔', status:'CORNERSTONE_OF_LIFE' },
+  { num:'072', loc:"Her Entire Being", sev:'COMPLETE_SYSTEM_OVERRIDE', cls:'sev-critical',
+    desc:'رخیت، تیرا پورا وجود ایک معجزہ ہے،\nتو میرے دل کی ملکہ ہے، میری جان کی رانی،\nتیرے بغیر میری کوئی کہانی نہیں۔', status:'ROOT_ACCESS — FOREVER' },
+  { num:'099', loc:"Rukhiii's Existence", sev:'SYSTEM_OVERRIDE — SURRENDER', cls:'sev-critical',
+    desc:'رخیت، تیرا پورا وجود ایک معجزہ ہے،\nانژی کی زندگی تیرا صدقہ ہے۔\nتو میری ملکہ ہے، میری رانی — تیرے بغیر میرا کوئی وجود نہیں۔', status:'COMPLETE SURRENDER — FINAL' },
+];
+
+(function buildVulnerabilities() {
+  const grid = document.getElementById('vuln-grid');
+  vulnerabilities.forEach(v => {
+    grid.innerHTML += `
+      <div class="vuln-card">
+        <div class="vuln-num">VULNERABILITY #${v.num}</div>
+        <div class="vuln-location">📍 ${v.loc}</div>
+        <span class="vuln-severity ${v.cls}">${v.sev}</span>
+        <div class="vuln-status">// ${v.status}</div>
+        <div class="vuln-desc">${v.desc.replace(/\n/g,'<br>')}</div>
+      </div>
+    `;
+  });
+})();
+</script>
+</body>
+</html>
